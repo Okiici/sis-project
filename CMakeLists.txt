@@ -31,3 +31,9 @@ target_link_libraries(sis_core PUBLIC ${PQXX_LIBRARIES})
 # Ana çalıştırılabilir CLI uygulaması (sis_app)
 add_executable(sis_app src/main.cpp)
 target_link_libraries(sis_app PRIVATE sis_core)
+
+# CTest altyapısını açıyoruz ve test uygulamasını (test_sis) ekliyoruz
+enable_testing()
+add_executable(test_sis tests/test_main.cpp)
+target_link_libraries(test_sis PRIVATE sis_core)
+add_test(NAME sis_tests COMMAND test_sis)
