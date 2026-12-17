@@ -11,11 +11,19 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Derleme sırasında olası hataları erken görmek için uyarıları açıyoruz
 add_compile_options(-Wall -Wextra)
 
-# Ortak kullanılan çekirdek sınıfları (Logger, Validator) tek kütüphanede topluyoruz
+# PostgreSQL C++ kütüphanesini (libpqxx) sistemde buluyoruz
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(PQXX REQUIRED libpqxx)
+
+# Çekirdek kütüphane: Logger, Validator ve Database katmanı
 add_library(sis_core
     src/Logger.cpp
     src/Validator.cpp
+    src/Database.cpp
 )
 
-# Header (.hpp) dosyalarının bulunduğu klasörü kütüphaneye tanıtıyoruz
-target_include_directories(sis_core PUBLIC include)
+# Header klasörlerini ve libpqxx başlık dosyalarını kütüphaneye tanıtıyoruz
+target_include_directories(sis_core PUBLIC include ${PQXX_INCLUDE_DIRS})
+
+# libpqxx ve libpq kütüphanelerini bağlıyoruz
+target_link_libraries(sis_core PUBLIC ${PQXX_LIBRARIES})
