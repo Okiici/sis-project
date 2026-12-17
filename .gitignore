@@ -1,0 +1,15 @@
+# Derleme ciktilari ve gecici dosyalar
+build/
+*.o
+*.out
+sis_app
+test_sis
+
+# Veritabani sifrelerinin oldugu .env dosyasi GitHub'a gonderilmez
+.env
+
+# Log ve editor dosyalari
+*.log
+logs/
+.vscode/
+.idea/
