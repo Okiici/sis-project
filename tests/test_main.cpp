@@ -64,8 +64,8 @@ void runUnitTests() {
           "Validator::isValidId sadece pozitif ID kabul eder");
 
     // Test 9: Tüm öğrenci nesnesini tek seferde doğrulama
-    Student validStudent{0, "Ali", "Yilmaz", "ali.yilmaz@example.com", "Software Eng", 3.20};
-    Student invalidStudent{0, "Ali", "Yilmaz", "bozuk-mail", "Software Eng", 3.20};
+    Student validStudent{0, "Oktay", "Uysal", "oktay.uysal@okul.mail", "Yazilim Muh", 3.20};
+    Student invalidStudent{0, "Oktay", "Uysal", "bozuk-mail", "Yazilim Muh", 3.20};
     std::string errMsg;
     check(Validator::validateStudent(validStudent, errMsg) && errMsg.empty() &&
           !Validator::validateStudent(invalidStudent, errMsg) && !errMsg.empty(),
@@ -107,7 +107,7 @@ void runIntegrationTests() {
     }
 
     // Test 12: Ekleme, okuma, güncelleme ve silme (tam CRUD döngüsü)
-    Student s{0, "Test", "Ogrenci", "crud.test.student@example.com", "Computer Eng", 3.10};
+    Student s{0, "Test", "Ogrenci", "crud.test.student@okul.mail", "Bilgisayar Muh", 3.10};
     int newId = db.addStudent(s);
     bool added = (newId > 0);
 
@@ -131,7 +131,7 @@ void runIntegrationTests() {
           "Database CRUD dongusu (add, get, update, delete) eksiksiz calisir");
 
     // Test 13: Aynı e-posta ile ikinci kayıt engellenmeli (UNIQUE kısıtı)
-    Student dup1{0, "Ayse", "Demir", "unique.test@example.com", "Math", 3.00};
+    Student dup1{0, "Ayse", "Demir", "unique.test@okul.mail", "Matematik", 3.00};
     int id1 = db.addStudent(dup1);
     int id2 = db.addStudent(dup1); // Aynı e-posta tekrar ekleniyor, -1 dönmeli
     if (id1 > 0) {
@@ -142,13 +142,13 @@ void runIntegrationTests() {
     // Test 14: Atomik Transaction Rollback testi
     // İkinci öğrencinin e-postası birincisiyle aynı olduğu için hata çıkar;
     // rollback doğru çalışıyorsa birinci öğrenci de veritabanında kalmamalıdır.
-    Student t1{0, "Birinci", "Kisi", "rollback.test@example.com", "CS", 2.90};
-    Student t2{0, "Ikinci", "Kisi", "rollback.test@example.com", "CS", 3.40};
+    Student t1{0, "Birinci", "Kisi", "rollback.test@okul.mail", "Bilgisayar", 2.90};
+    Student t2{0, "Ikinci", "Kisi", "rollback.test@okul.mail", "Bilgisayar", 3.40};
     bool atomicResult = db.addTwoStudentsAtomic(t1, t2);
 
     bool foundAfterRollback = false;
     for (const auto& item : db.listStudents()) {
-        if (item.email == "rollback.test@example.com") {
+        if (item.email == "rollback.test@okul.mail") {
             foundAfterRollback = true;
             db.deleteStudent(item.id); // Beklenmedik şekilde kaldıysa temizle
         }
