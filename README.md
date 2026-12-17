@@ -6,6 +6,6 @@ It runs in Docker containers and connects to a PostgreSQL database using libpqxx
 ## Features
 - Add, list, update, and delete student records
 - PostgreSQL database with transaction management (commit/rollback)
-- Bash scripts for container orchestration (no Docker Compose)
+- Bash scripts for container management (no Docker Compose)
 - Unit and integration tests
 - GitHub Actions CI pipeline

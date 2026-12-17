@@ -1,14 +1,14 @@
-# Derleme ciktilari ve gecici dosyalar
+# Derleme sırasında oluşan geçici ve çalıştırılabilir dosyalar
 build/
 *.o
 *.out
 sis_app
 test_sis
 
-# Veritabani sifrelerinin oldugu .env dosyasi GitHub'a gonderilmez
+# Veritabanı şifrelerini tutan .env dosyası güvenlik gereği GitHub'a gönderilmez
 .env
 
-# Log ve editor dosyalari
+# Log ve editör ayar dosyaları
 *.log
 logs/
 .vscode/
