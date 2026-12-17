@@ -10,7 +10,7 @@
 
 // Kullanım kılavuzunu ekrana yazdırır
 void printUsage() {
-    std::cout << "Student Information System (SIS) - CLI\n"
+    std::cout << "Ogrenci Bilgi Sistemi (SIS) - CLI\n"
               << "Usage:\n"
               << "  sis_app init-db\n"
               << "  sis_app add <first_name> <last_name> <email> <department> <gpa>\n"
@@ -55,16 +55,16 @@ bool parseDouble(const std::string& text, double& outValue) {
 // Öğrenci listesini düzgün tablo halinde ekrana basar
 void printStudentsTable(const std::vector<Student>& students) {
     if (students.empty()) {
-        std::cout << "No students found.\n";
+        std::cout << "Kayitli ogrenci bulunamadi.\n";
         return;
     }
 
     std::cout << std::left
               << std::setw(5)  << "ID"
-              << std::setw(15) << "First Name"
-              << std::setw(15) << "Last Name"
-              << std::setw(28) << "Email"
-              << std::setw(22) << "Department"
+              << std::setw(15) << "Ad"
+              << std::setw(15) << "Soyad"
+              << std::setw(28) << "E-posta"
+              << std::setw(22) << "Bolum"
               << std::setw(6)  << "GPA" << "\n";
     std::cout << std::string(91, '-') << "\n";
 
@@ -102,7 +102,7 @@ int main(int argc, char* argv[]) {
             std::cerr << "Error: Failed to initialize database schema.\n";
             return 1;
         }
-        std::cout << "Database schema initialized successfully.\n";
+        std::cout << "Veritabani semasi basariyla olusturuldu.\n";
         return 0;
     }
 
@@ -147,7 +147,7 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-        std::cout << "Student added successfully. ID: " << newId << "\n";
+        std::cout << "Ogrenci basariyla eklendi. ID: " << newId << "\n";
         return 0;
     }
 
@@ -173,7 +173,7 @@ int main(int argc, char* argv[]) {
 
         auto student = db.getStudentById(id);
         if (!student.has_value()) {
-            std::cerr << "Student not found with ID: " << id << "\n";
+            std::cerr << "Bu ID ile ogrenci bulunamadi: " << id << "\n";
             return 1;
         }
 
@@ -220,7 +220,7 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
-        std::cout << "Student updated successfully. ID: " << id << "\n";
+        std::cout << "Ogrenci basariyla guncellendi. ID: " << id << "\n";
         return 0;
     }
 
@@ -238,11 +238,11 @@ int main(int argc, char* argv[]) {
         }
 
         if (!db.deleteStudent(id)) {
-            std::cerr << "Error: Student not found with ID: " << id << "\n";
+            std::cerr << "Error: Bu ID ile ogrenci bulunamadi: " << id << "\n";
             return 1;
         }
 
-        std::cout << "Student deleted successfully. ID: " << id << "\n";
+        std::cout << "Ogrenci basariyla silindi. ID: " << id << "\n";
         return 0;
     }
 

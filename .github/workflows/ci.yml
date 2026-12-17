@@ -51,11 +51,13 @@ jobs:
 
       - name: Run end-to-end CLI CRUD smoke test
         run: |
-          ./sis add Oktay Uysal oktay@school.edu CSE 3.50
+          ADD_OUT=$(./sis add Oktay Uysal oktay@okul.mail Bilgisayar 3.50)
+          echo "${ADD_OUT}"
+          STUDENT_ID=$(echo "${ADD_OUT}" | grep -oE '[0-9]+$' | tail -n 1)
           ./sis list
-          ./sis get 1
-          ./sis update 1 Oktay Uysal oktay.uysal@school.edu CSE 3.85
-          ./sis delete 1
+          ./sis get "${STUDENT_ID}"
+          ./sis update "${STUDENT_ID}" Oktay Uysal oktay.uysal@okul.mail Bilgisayar 3.85
+          ./sis delete "${STUDENT_ID}"
           ./sis list
 
       - name: Test stop.sh and reset.sh cleanup
