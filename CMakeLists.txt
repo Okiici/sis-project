@@ -27,3 +27,7 @@ target_include_directories(sis_core PUBLIC include ${PQXX_INCLUDE_DIRS})
 
 # libpqxx ve libpq kütüphanelerini bağlıyoruz
 target_link_libraries(sis_core PUBLIC ${PQXX_LIBRARIES})
+
+# Ana çalıştırılabilir CLI uygulaması (sis_app)
+add_executable(sis_app src/main.cpp)
+target_link_libraries(sis_app PRIVATE sis_core)
