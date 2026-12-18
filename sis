@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Güvenli çalışma modu: hata, tanımsız değişken veya pipe hatasında dur
+set -euo pipefail
+
+# Projenin kök dizinini buluyoruz
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# .env dosyası varsa ortam değişkenlerini yüklüyoruz
+if [[ -f "${ROOT_DIR}/.env" ]]; then
+    # shellcheck disable=SC1091
+    source "${ROOT_DIR}/.env"
+fi
+
+# Eksik değişkenler için varsayılan değerleri atıyoruz
+DOCKER_NETWORK="${DOCKER_NETWORK:-sis-net}"
+DB_CONTAINER_NAME="${DB_CONTAINER_NAME:-sis-postgres}"
+POSTGRES_DB="${POSTGRES_DB:-sis_db}"
+POSTGRES_USER="${POSTGRES_USER:-sis_user}"
+POSTGRES_PASSWORD="${POSTGRES_PASSWORD:-change_me_local}"
+POSTGRES_PORT="${POSTGRES_PORT:-5432}"
+APP_IMAGE_NAME="${APP_IMAGE_NAME:-sis-project-app}"
+APP_IMAGE_TAG="${APP_IMAGE_TAG:-v1.0}"
+FULL_IMAGE="${APP_IMAGE_NAME}:${APP_IMAGE_TAG}"
+
+# Argüman verilmediyse kullanım bilgisini göster
+if [[ $# -eq 0 ]]; then
+    docker run --rm "${FULL_IMAGE}" help
+    exit 0
+fi
+
+# "./sis test" komutu verilirse konteyner içinde tüm unit + integration testlerini çalıştır
+if [[ "$1" == "test" ]]; then
+    docker run --rm \
+        --network "${DOCKER_NETWORK}" \
+        -e POSTGRES_HOST="${DB_CONTAINER_NAME}" \
+        -e POSTGRES_PORT="${POSTGRES_PORT}" \
+        -e POSTGRES_DB="${POSTGRES_DB}" \
+        -e POSTGRES_USER="${POSTGRES_USER}" \
+        -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD}" \
+        -e RUN_DB_TESTS=1 \
+        --entrypoint test_sis \
+        "${FULL_IMAGE}"
+    exit 0
+fi
+
+# Diğer tüm komutları (add, list, get, update, delete, init-db, help) sis_app'a ilet
+docker run --rm \
+    --network "${DOCKER_NETWORK}" \
+    -e POSTGRES_HOST="${DB_CONTAINER_NAME}" \
+    -e POSTGRES_PORT="${POSTGRES_PORT}" \
+    -e POSTGRES_DB="${POSTGRES_DB}" \
+    -e POSTGRES_USER="${POSTGRES_USER}" \
+    -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD}" \
+    "${FULL_IMAGE}" "$@"

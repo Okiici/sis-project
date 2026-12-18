@@ -1,0 +1,7 @@
+# Docker imajına kopyalanmaması gereken yerel dosyalar
+.git
+.github
+build/
+.env
+*.log
+logs/

@@ -1,0 +1,66 @@
+name: SIS CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop, "feature/**" ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  lint-and-unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify docker-compose.yml does not exist
+        run: |
+          test ! -f docker-compose.yml
+          test ! -f docker-compose.yaml
+
+      - name: Install build tools and shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libpqxx-dev libpq-dev shellcheck
+
+      - name: Run shellcheck on Bash scripts
+        run: shellcheck scripts/*.sh sis
+
+      - name: Configure, build, and run CTest unit tests
+        run: |
+          cmake -S . -B build
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+  docker-integration:
+    runs-on: ubuntu-24.04
+    needs: lint-and-unit-tests
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Test idempotent start.sh (run twice)
+        run: |
+          chmod +x sis scripts/*.sh
+          ./scripts/start.sh
+          ./scripts/start.sh
+          ./scripts/status.sh
+
+      - name: Run container unit and PostgreSQL integration tests
+        run: ./sis test
+
+      - name: Run end-to-end CLI CRUD smoke test
+        run: |
+          ADD_OUT=$(./sis add Oktay Uysal oktay@okul.mail Bilgisayar 3.50)
+          echo "${ADD_OUT}"
+          STUDENT_ID=$(echo "${ADD_OUT}" | grep -oE '[0-9]+$' | tail -n 1)
+          ./sis list
+          ./sis get "${STUDENT_ID}"
+          ./sis update "${STUDENT_ID}" Oktay Uysal oktay.uysal@okul.mail Bilgisayar 3.85
+          ./sis delete "${STUDENT_ID}"
+          ./sis list
+
+      - name: Test stop.sh and reset.sh cleanup
+        run: |
+          ./scripts/stop.sh
+          ./scripts/reset.sh
