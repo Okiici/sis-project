@@ -19,7 +19,7 @@ newgrp docker
 
 ## 3. Depoyu Klonlama ve Başlatma
 ~~~bash
-git clone [https://github.com/Okiici/sis-project.git](https://github.com/Okiici/sis-project.git)
+git clone https://github.com/Okiici/sis-project.git
 cd sis-project
 cp .env.example .env
 chmod +x sis scripts/*.sh
