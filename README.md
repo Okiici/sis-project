@@ -49,10 +49,10 @@ A C++17 command-line Student Information System running inside Docker containers
 
 ## Docker Hub Image
 
-- Public Image: https://hub.docker.com/r/DOCKERHUB_USERNAME/sis-project-app (will be updated once Docker Hub image is pushed)
+- Public Image: https://hub.docker.com/r/okiici2026c/sis-project-app
 - Pull Command:
 
-    docker pull DOCKERHUB_USERNAME/sis-project-app:v1.0
+    docker pull okiici2026c/sis-project-app:v1.0
 
 ## Documentation
 
