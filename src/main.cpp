@@ -173,7 +173,7 @@ int main(int argc, char* argv[]) {
 
         auto student = db.getStudentById(id);
         if (!student.has_value()) {
-            std::cerr << "Bu ID ile ogrenci bulunamadi: " << id << "\n";
+            std::cerr << "Error: Student not found with ID: " << id << "\n";
             return 1;
         }
 
@@ -238,7 +238,7 @@ int main(int argc, char* argv[]) {
         }
 
         if (!db.deleteStudent(id)) {
-            std::cerr << "Error: Bu ID ile ogrenci bulunamadi: " << id << "\n";
+            std::cerr << "Error: Student not found with ID: " << id << "\n";
             return 1;
         }
 
